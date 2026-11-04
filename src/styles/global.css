@@ -1,6 +1,18 @@
 @import "tailwindcss";
 @import "aos/dist/aos.css";
 
+/* Tailwind v4 changed the default border colour from gray-200 to currentColor.
+   The site was designed against v3, so restore the old default. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
 @font-face {
   font-family: 'ClinkingBubblesFont';
   src: url('/fonts/VELISTA.woff2') format('woff2');

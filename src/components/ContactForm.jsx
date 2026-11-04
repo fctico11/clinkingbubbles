@@ -1,8 +1,5 @@
-// src/pages/ContactForm.js
 import React, { useRef, useState, useEffect } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import Footer from "../components/Footer";
 import usePlacesAutocomplete from "use-places-autocomplete";
 import ChampagneClink from "./ChampagneClink";
 //import Lottie from "lottie-react";
@@ -49,7 +46,7 @@ const AddressAutocomplete = ({ onSelect, initialValue }) => {
         type="text"
         name="eventAddress"
         placeholder="Start typing address..."
-        className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+        className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
         value={value}
         onChange={(e) => setValue(e.target.value)}
       />
@@ -72,8 +69,6 @@ const AddressAutocomplete = ({ onSelect, initialValue }) => {
 };
 
 const ContactForm = () => {
-  const navigate = useNavigate();
-
   // Track if the animation has finished playing (check session storage)
   const [isAnimationComplete, setIsAnimationComplete] = useState(() => {
     return sessionStorage.getItem("hasViewedContactAnimation") === "true";
@@ -133,7 +128,8 @@ const ContactForm = () => {
   useEffect(() => {
     if (showSuccessOverlay) {
       import("lottie-react").then((mod) => {
-        setLottieComponent(() => mod.default);
+        // Vite's dep pre-bundling double-wraps lottie-react's CJS export here
+        setLottieComponent(() => mod.default?.default ?? mod.default);
       });
       import("../assets/success.json").then((data) => {
         setAnimationData(data.default || data);
@@ -262,7 +258,7 @@ const ContactForm = () => {
               type="text"
               name="name"
               placeholder="e.g. John Doe"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               onChange={handleChange}
               value={formData.name}
               required
@@ -276,7 +272,7 @@ const ContactForm = () => {
               type="tel"
               name="phone"
               placeholder="e.g. (555) 123-4567"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               onChange={handleChange}
               value={formData.phone}
               required
@@ -290,7 +286,7 @@ const ContactForm = () => {
               type="email"
               name="email"
               placeholder="e.g. john@example.com"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               onChange={handleChange}
               value={formData.email}
               required
@@ -308,7 +304,7 @@ const ContactForm = () => {
             ) : (
               <input
                 type="text"
-                className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-gray-100"
+                className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 bg-gray-100"
                 placeholder="Loading address search..."
                 disabled
               />
@@ -320,7 +316,7 @@ const ContactForm = () => {
             <label className="bubbles-font text-lg block font-semibold mb-1">Location of Event *</label>
             <select
               name="eventLocation"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-white text-black"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 bg-white text-black"
               onChange={handleChange}
               value={formData.eventLocation}
             >
@@ -360,7 +356,7 @@ const ContactForm = () => {
               placeholderText="Select a date"
               minDate={new Date()}
               dateFormat="MMMM d, yyyy"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-white text-black"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 bg-white text-black"
               renderCustomHeader={({
                 date,
                 changeYear,
@@ -390,7 +386,7 @@ const ContactForm = () => {
                     <select
                       value={date.getMonth()}
                       onChange={({ target: { value } }) => changeMonth(Number(value))}
-                      className="bg-transparent border-none outline-none bubbles-font text-lg"
+                      className="bg-transparent border-none outline-hidden bubbles-font text-lg"
                     >
                       {Array.from({ length: 12 }, (_, i) => (
                         <option key={i} value={i}>
@@ -402,7 +398,7 @@ const ContactForm = () => {
                     <select
                       value={date.getFullYear()}
                       onChange={({ target: { value } }) => changeYear(Number(value))}
-                      className="bg-transparent border-none outline-none bubbles-font text-lg"
+                      className="bg-transparent border-none outline-hidden bubbles-font text-lg"
                     >
                       {Array.from({ length: 10 }, (_, i) => {
                         const year = new Date().getFullYear() + i;
@@ -447,7 +443,7 @@ const ContactForm = () => {
             <label className="bubbles-font text-lg block font-semibold mb-1">Type of Event *</label>
             <select
               name="eventType"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-white text-black"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 bg-white text-black"
               onChange={handleChange}
               value={
                 (() => {
@@ -486,7 +482,7 @@ const ContactForm = () => {
                 <input
                   type="time"
                   name="eventStartTime"
-                  className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-white text-black"
+                  className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 bg-white text-black"
                   onChange={handleChange}
                   value={formData.eventStartTime}
                   required
@@ -497,7 +493,7 @@ const ContactForm = () => {
                 <input
                   type="time"
                   name="eventEndTime"
-                  className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-white text-black"
+                  className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 bg-white text-black"
                   onChange={handleChange}
                   value={formData.eventEndTime}
                   required
@@ -517,7 +513,7 @@ const ContactForm = () => {
               pattern="[0-9]*"
               name="guestCount"
               placeholder="e.g. 75"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               onChange={handleChange}
               value={formData.guestCount}
               required
@@ -529,7 +525,7 @@ const ContactForm = () => {
             <label className="bubbles-font text-lg block font-semibold mb-1">Bartending Options *</label>
             <select
               name="bartendingOption"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-white text-black"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 bg-white text-black"
               onChange={handleChange}
               value={formData.bartendingOption}
             >
@@ -549,7 +545,7 @@ const ContactForm = () => {
             <textarea
               name="additionalDetails"
               placeholder="e.g. Special drink requests, event theme, etc."
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               onChange={handleChange}
               value={formData.additionalDetails}
             ></textarea>
@@ -562,7 +558,7 @@ const ContactForm = () => {
             </label>
             <select
               name="contactMethod"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-white text-black"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 bg-white text-black"
               onChange={handleChange}
               value={formData.contactMethod}
             >
@@ -579,7 +575,7 @@ const ContactForm = () => {
             </label>
             <select
               name="referralSource"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-white text-black"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 bg-white text-black"
               onChange={handleChange}
               value={formData.referralSource}
               required
@@ -616,7 +612,7 @@ const ContactForm = () => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="bubbles-font text-lg w-full bg-[#493423] text-white p-3 rounded font-semibold"
+            className="bubbles-font text-lg w-full bg-[#493423] text-white p-3 rounded-sm font-semibold"
             disabled={loading}
           >
             {loading ? "Submitting..." : "Submit Form"}
@@ -630,7 +626,7 @@ const ContactForm = () => {
 
       {showDryHireOverlay && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50"
+          className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
           onClick={() => setShowDryHireOverlay(false)}
         >
           <div
@@ -657,7 +653,7 @@ const ContactForm = () => {
             </p>
             <button
               onClick={() => setShowDryHireOverlay(false)}
-              className="bubbles-font text-lg bg-black text-white px-4 py-2 rounded"
+              className="bubbles-font text-lg bg-black text-white px-4 py-2 rounded-sm"
             >
               Got it!
             </button>
@@ -667,7 +663,7 @@ const ContactForm = () => {
 
       {showOtherEventModal && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50"
+          className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
           onClick={closeOtherEventModal}
         >
           <div
@@ -688,13 +684,13 @@ const ContactForm = () => {
                 type="text"
                 name="otherEventType"
                 placeholder="e.g. Anniversary, Reunion, etc."
-                className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 mb-4"
+                className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400 mb-4"
                 onChange={handleChange}
                 value={formData.otherEventType}
               />
               <button
                 type="submit"
-                className="bubbles-font text-lg bg-black text-white px-4 py-2 rounded"
+                className="bubbles-font text-lg bg-black text-white px-4 py-2 rounded-sm"
               >
                 Save
               </button>
@@ -704,7 +700,7 @@ const ContactForm = () => {
       )}
 
       {showSuccessOverlay && (
-        <div className="fixed inset-0 flex items-center justify-center bg-green-500 bg-opacity-90 z-50 animate-dropDown">
+        <div className="fixed inset-0 flex items-center justify-center bg-green-500/90 z-50 animate-dropDown">
           <button
             onClick={closeSuccessOverlay}
             className="absolute top-20 right-4 text-white text-3xl font-bold border-2 border-black rounded-full px-3 py-1"
@@ -734,14 +730,14 @@ const ContactForm = () => {
               In the meantime, feel free to check out our{" "}
               <span
                 className="bubbles-font text-lg underline cursor-pointer"
-                onClick={() => navigate("/alcohol-calculator")}
+                onClick={() => (window.location.href = "/alcohol-calculator")}
               >
                 alcohol calculator
               </span>{" "}
               or return to the{" "}
               <span
                 className="bubbles-font text-lg underline cursor-pointer"
-                onClick={() => navigate("/")}
+                onClick={() => (window.location.href = "/")}
               >
                 home page
               </span>.
@@ -749,8 +745,6 @@ const ContactForm = () => {
           </div>
         </div>
       )}
-
-      <Footer />
 
       {/* Loading Overlay - Renders on top until animation & scripts are done */}
       {(!isAnimationComplete) && (

@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.jsx';
+---
+
+<Layout
+  title="Contact Our Bartending Team: Get a Quote for Your Events"
+  description="Reach out to Clinking Bubbles for private bartending quotes, questions, or custom packages for your NJ or NY event. We'll respond quickly!"
+  keywords="contact bartenders NJ, contact bartenders NY, bartending quotes, private event quotes, hire bartenders NJ, hire bartenders NY, event bartending contact"
+  path="/contact"
+  ogImageAlt="Get in touch with Clinking Bubbles."
+>
+  <ContactForm client:only="react" />
+</Layout>

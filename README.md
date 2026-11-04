@@ -17,7 +17,7 @@ Welcome to **Clinking Bubbles**, a custom-built website for a private bartending
 - 📊 **Alcohol Calculator** to help clients prep for events
 - 📱 **Mobile-First Design** with smooth animations and clean layout
 - 🧠 **Custom CRM Integration** using Google Sheets + Apps Script
-- ✅ **SEO-ready** with proper routing and metadata using `react-helmet-async`
+- ✅ **SEO-ready** with every page's title, meta, Open Graph and schema tags pre-rendered into static HTML
 
 ---
 
@@ -25,10 +25,10 @@ Welcome to **Clinking Bubbles**, a custom-built website for a private bartending
 
 | Tool / Library          | Purpose                                      |
 |-------------------------|----------------------------------------------|
-| **React 19**            | Front-end framework                          |
-| **React Router**        | Multi-page navigation                        |
-| **Tailwind CSS**        | Utility-first styling                        |
-| **Vercel**              | Development/build tooling                    |
+| **Astro 7**             | Static site generation, file-based routing   |
+| **React 19**            | Interactive islands (forms, calculator, etc.) |
+| **Tailwind CSS v4**     | Utility-first styling                        |
+| **Vercel**              | Hosting and deploys                          |
 | **Formspree**           | Handles contact form submissions             |
 | **Google Maps API**     | Autocomplete functionality in forms          |
 | **Lottie + Animations** | Adds custom animations for feedback          |

@@ -10,7 +10,8 @@ const ChampagneClink = ({ onAnimationEnd }) => {
   // Lazy load Lottie library
   useEffect(() => {
     import("lottie-react").then((module) => {
-      setLottieComponent(() => module.default);
+      // Vite's dep pre-bundling double-wraps lottie-react's CJS export here
+      setLottieComponent(() => module.default?.default ?? module.default);
     });
   }, []);
 

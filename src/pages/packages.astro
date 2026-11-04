@@ -1,0 +1,217 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BarGallery from '../components/BarGallery.jsx';
+---
+
+<Layout
+  title="Bartending Packages & Pricing Tiers | Clinking Bubbles"
+  description="Explore Clinking Bubbles' bartending packages and add-ons for NJ & NY events — from The Essentials to The Full Experience, plus bar rentals and accessories."
+  keywords="bartending packages, private bartending pricing, cocktail packages NJ, event bar packages, party bartenders NJ, wedding bar packages, bar rental NJ"
+  path="/packages"
+  ogImageAlt="Explore bartending packages and pricing for NJ & NY events."
+>
+  <link rel="preload" as="image" href="/images/servicespic.webp" type="image/webp" slot="head" />
+
+      <>
+  {/* Hero Section */}
+        <section class="relative w-full h-[60vh] sm:h-[700px]">
+          <img
+            src="/images/servicespic.webp"
+            alt="Clinking Bubbles Packages"
+            width="1080"
+            height="1400"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+            loading="eager"
+            decoding="sync"
+          />
+          <div class="absolute inset-0 bg-black/40"></div>
+
+          <div class="absolute inset-0 flex flex-col items-center text-center px-4 pt-28 sm:pt-48">
+            <div data-aos="fade-up">
+              <h1 class="clinking-font drop-shadow-[0_0_2px_black] text-4xl sm:text-6xl font-bold text-white text-center">
+                OUR PACKAGES
+              </h1>
+            </div>
+
+            <div class="mt-6 sm:mt-10"></div>
+
+            <div
+              class="backdrop-blur-xs bg-white/5 rounded-xl p-4 sm:p-6 max-w-3xl"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <p class="bubbles-font drop-shadow-[0_0_2px_black] text-md sm:text-2xl text-white drop-shadow-xs">
+                We believe every celebration should be a work of art. From chic
+                gatherings to all-out bashes, our packages are designed to pamper
+                your guests and let you sip, smile, and truly relax. Below,
+                you’ll find our essential inclusions and an array of stylish
+                add-ons to add a layer of pure luxury to your event.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="bg-white text-black px-4 py-10">
+          <div class="max-w-6xl mx-auto">
+            {/* SIGNATURE SERVICE TIERS */}
+            <div
+              class="inline-block bg-[#ebe6d6] px-3 py-2 rounded-md mb-6"
+              data-aos="fade-up"
+            >
+              <h2 class="clinking-font text-2xl sm:text-3xl font-bold">
+                OUR SIGNATURE PACKAGES
+              </h2>
+            </div>
+
+            <div
+    class="bubbles-font text-lg sm:text-xl mb-10 text-left max-w-4xl"
+    data-aos="fade-up"
+    data-aos-delay="100"
+  >
+    <p class="ml-1 sm:ml-[0.3rem]">*Please keep in mind Clinking Bubbles operates as a dry-hire service. None of these packages include alcohol.*</p>
+    <p class="mt-2 ml-1 sm:ml-[0.3rem]">*4 hour service minimum. Bartenders and bar rentals priced separately.*</p>
+  </div>
+
+            {[
+              {
+                title: "THE FULL EXPERIENCE",
+                price: "$$$",
+                items: [
+                  "Disposable cups, lightly personalized agave straws, beverage napkins",
+                  "Three signature cocktails or mocktail of your choice",
+                  "Fresh mixers and garnishes for specialty cocktails",
+                  "Bar supplies",
+                  "Basic mixers: Coca-cola, Club soda, Tonic water, Cranberry juice, etc.",
+                  "Custom framed bar menu display",
+                  "Ice for serving and chilling beverages",
+                  "Consultation on alcohol purchase/shopping list",
+                  "Beer, wine & champagne service",
+                ],
+              },
+              {
+                title: "THE CUSTOM BLEND",
+                price: "$$",
+                items: [
+                  "Disposable cups, lightly personalized agave straws & beverage napkins",
+                  "Two signature cocktails or mocktail of your choice",
+                  "Fresh mixers and garnishes for specialty cocktails",
+                  "Bar supplies",
+                  "Basic mixers: Coca-cola, Club soda, Tonic water, Cranberry juice, etc.",
+                  "Custom framed bar menu display",
+                  "Ice for serving and chilling beverages",
+                  "Consultation on alcohol purchase/shopping list",
+                  "Beer, wine & champagne service",
+                ],
+              },
+              {
+                title: "THE ESSENTIALS",
+                price: "$",
+                items: [
+                  "Disposable cups, agave straws, beverage napkins",
+                  "Basic mixers: Coca-cola, Club soda, Tonic water, Cranberry juice, etc.",
+                  "Basic garnishes: lime & lemon wedges",
+                  "Bar supplies",
+                  "Mixers provided allow for popular classics such as: Jack & Coke, Tequila Soda, Vodka Cranberry, and more",
+                  "Custom framed bar menu display",
+                  "Ice for serving and chilling beverages",
+                  "Consultation on alcohol purchase/shopping list",
+                  "Beer, wine & champagne service",
+                ],
+              },
+            ].map((pkg, i) => (
+              <div
+                class="bg-[rgba(250,248,243,0.6)] border border-[#d9c7b2] p-6 sm:p-10 rounded-lg shadow-xs max-w-5xl mx-auto mb-10 backdrop-blur-xs"
+                data-aos="fade-up"
+                data-aos-delay={i * 150}
+              >
+                <h3 class="clinking-font text-2xl sm:text-3xl font-bold mb-4 text-center">
+                  {pkg.title}{" "}
+                  <span class="text-[#493423] font-normal">{pkg.price}</span>
+                </h3>
+                <ul class="list-disc pl-5 bubbles-font text-base sm:text-lg space-y-2 text-gray-800">
+                  {pkg.items.map((item, idx) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            {/* ACCESSORIES (unchanged) */}
+            <div
+              class="inline-block bg-[#ebe6d6] px-3 py-2 rounded-md mb-6"
+              data-aos="fade-up"
+            >
+              <h2 class="clinking-font text-2xl sm:text-3xl font-bold">
+                ACCESSORIES
+              </h2>
+            </div>
+
+            <p
+              class="bubbles-font text-lg sm:text-xl mb-8 text-left max-w-4xl"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              Perfect your bar setup with these additional items. Ideal for those who crave a more immersive, high-end experience.
+            </p>
+
+            <div data-aos="fade-up" class="border-b pb-6">
+              <h3 class="bubbles-font text-lg font-semibold mb-2">
+                6 ft. Solid Wooden Bar{" "}
+                <span class="text-gray-500">...Inquire</span>
+              </h3>
+              <BarGallery client:visible />
+            </div>
+
+            {/* Additional Accessories */}
+            {[
+              [
+                "Hydration Package",
+                "Stay refreshed with infused water dispensers, iced teas, or lemonade—perfect for hot days or all-ages events.",
+              ],
+              [
+                "6 ft. Folding Tables",
+                "Whether you need extra space for drinks, food, decor, or gifts, these sturdy and sleek tables offer both functionality and convenience.",
+              ],
+              [
+                "Popcorn Machine",
+                "Freshly popped, buttery popcorn is the perfect snack to complement your drinks and raise the party vibe.",
+              ],
+              [
+                "Sony GTK-XB60 Speakers",
+                "Turn up the energy with our Sony GTK-XB60 speakers! These powerful, portable speakers deliver deep bass and vibrant sound.",
+              ],
+            ].map(([title, desc], i) => (
+              <div
+                data-aos="fade-up"
+                data-aos-delay={i * 100}
+                class="border-b pb-3"
+              >
+                <h3 class="bubbles-font text-lg font-semibold">
+                  {title} <span class="text-gray-500">...Inquire</span>
+                </h3>
+                <p class="bubbles-font text-lg text-gray-600 mt-2">
+                  {desc}
+                </p>
+              </div>
+            ))}
+
+            <div class="mt-7 space-y-4" data-aos="fade-up">
+              <div class="text-center">
+                <a href="/booking-process">
+                  <button class="bubbles-font text-lg bg-[#493423] text-white font-semibold px-6 py-3 rounded-full hover:bg-gray-800 transition">
+                    Learn More About The Booking Process
+                  </button>
+                </a>
+              </div>
+              <div class="text-center">
+                <a href="/contact">
+                  <button class="bubbles-font text-lg bg-yellow-500 text-black font-semibold px-6 py-3 rounded-full hover:bg-yellow-600 transition">
+                    Get a Quote!
+                  </button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+  </>
+</Layout>

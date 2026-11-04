@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AlcoholCalculator from '../components/AlcoholCalculator.jsx';
+---
+
+<Layout
+  title="Calculate Drinks for Your Event: Bartender Approved Tool"
+  description="Estimate how much alcohol you’ll need with our bartender-backed event drink calculator. Quick, easy, and tailored to your guest list."
+  keywords="alcohol calculator, drink calculator, event drink planner, party alcohol estimate, NJ event planning, NY event planning, bar prep tool"
+  path="/alcohol-calculator"
+  ogImageAlt="Estimate drinks easily with Clinking Bubbles' calculator."
+>
+  <AlcoholCalculator client:load />
+</Layout>

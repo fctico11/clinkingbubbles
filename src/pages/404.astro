@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Page Not Found | Clinking Bubbles"
+  description="The page you're looking for doesn't exist. Head back to Clinking Bubbles for private event bartending in NJ & NY."
+  path="/404"
+>
+  <section class="bg-[#faf8f5] min-h-[70vh] flex flex-col items-center justify-center text-center px-6 pt-32 pb-16">
+    <h1 class="clinking-font text-4xl sm:text-6xl font-bold mb-4" style="color: #493423">PAGE NOT FOUND</h1>
+    <div class="section-gold-accent mb-6"></div>
+    <p class="bubbles-font text-lg sm:text-xl text-gray-700 max-w-xl mb-8">
+      Looks like this page has been poured out. Let's get you back to the party.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4">
+      <a href="/">
+        <button class="bubbles-font text-lg bg-[#493423] text-white font-semibold px-6 py-3 rounded-full hover:bg-gray-800 transition">
+          Back to Home
+        </button>
+      </a>
+      <a href="/contact">
+        <button class="bubbles-font text-lg bg-yellow-500 text-black font-semibold px-6 py-3 rounded-full hover:bg-yellow-600 transition">
+          Get a Quote
+        </button>
+      </a>
+    </div>
+  </section>
+</Layout>

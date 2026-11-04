@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FaqAccordion, { faqCategories } from '../components/FaqAccordion.jsx';
+
+// FAQPage structured data, generated from the same array that renders the
+// page so the schema always matches the visible content.
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqCategories.flatMap((category) =>
+    category.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: typeof item.answer === "string" ? item.answer : item.answerText,
+      },
+    }))
+  ),
+};
+---
+
+<Layout
+  title="FAQs – Clinking Bubbles Bartending"
+  description="Find answers to all your questions about Clinking Bubbles private bartending services in NJ & NY."
+  keywords="bartending FAQ, Clinking Bubbles questions, private bartenders NJ, event bartending answers"
+  path="/faq"
+>
+  <Fragment slot="schema">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+      <div>
+  {/* Hero Section */}
+        <section class="relative w-full h-[60vh] sm:h-[700px]">
+          <img
+            src="/images/faqPic.webp"
+            alt="Frequently Asked Questions"
+            width="1080"
+            height="1400"
+            class="absolute inset-0 w-full h-full object-cover object-[center_80%] sm:object-[center_70%]"
+            loading="eager"
+            decoding="sync"
+          />
+          <div class="absolute inset-0 bg-black/40"></div>
+
+          <div class="absolute inset-0 flex flex-col items-center text-center px-4 pt-28 sm:pt-48">
+            <div data-aos="fade-up">
+              <h1 class="clinking-font drop-shadow-[0_0_2px_black] text-4xl sm:text-6xl font-bold text-white text-center">
+                FREQUENTLY ASKED QUESTIONS
+              </h1>
+            </div>
+
+            <div class="mt-6 sm:mt-10"></div>
+
+            <div class="backdrop-blur-xs bg-white/5 rounded-xl p-4 sm:p-6 max-w-3xl" data-aos="fade-up" data-aos-delay="100">
+              <p class="bubbles-font drop-shadow-[0_0_2px_black] text-md sm:text-2xl text-white drop-shadow-xs">
+                Your most asked questions, answered. From services to policies, find all the details you need for a seamless and unforgettable experience with Clinking Bubbles.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section class="py-12 px-4">
+          <div class="max-w-3xl mx-auto">
+            <FaqAccordion client:visible />
+          <div class="text-center mt-10">
+              <a href="/contact">
+                <button class="bubbles-font text-lg bg-yellow-500 text-black font-semibold px-6 py-3 rounded-full hover:bg-yellow-600 transition">
+                  Get a Quote Now
+                </button>
+              </a>
+            </div>
+          </div>
+        </section>
+  </div>
+</Layout>

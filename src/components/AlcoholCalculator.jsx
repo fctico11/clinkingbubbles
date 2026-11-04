@@ -1,12 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import axios from "axios";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import "../components/ContactForm.css"; // Reuse styling if desired
-import { Helmet } from 'react-helmet-async';
 
 const SCROLL_OFFSET = 180;
 
@@ -30,14 +24,6 @@ const AlcoholCalculator = () => {
   // Consent states
   const [emailConsent, setEmailConsent] = useState(false);
   const [showEmailConsentOverlay, setShowEmailConsentOverlay] = useState(false);
-
-  // Initialize React Router's navigation
-  const navigate = useNavigate();
-
-  // Initialize AOS with animations that play only once
-  useEffect(() => {
-    AOS.init({ duration: 1000, once: true });
-  }, []);
 
   // Auto-scroll to the results section with a slight offset so the top is visible below the navbar
   useEffect(() => {
@@ -187,23 +173,6 @@ const AlcoholCalculator = () => {
 
   return (
     <div className="bg-white min-h-screen flex flex-col justify-between relative">
-      <Helmet>
-        <title>Calculate Drinks for Your Event: Bartender Approved Tool</title>
-        {console.log("Helmet mounted for Alc Calc")}
-        <meta name="description" content="Estimate how much alcohol you’ll need with our bartender-backed event drink calculator. Quick, easy, and tailored to your guest list." />
-        <meta name="keywords" content="alcohol calculator, drink calculator, event drink planner, party alcohol estimate, NJ event planning, NY event planning, bar prep tool" />
-        <link rel="canonical" href="https://www.clinkingbubbles.com/alcohol-calculator" />
-
-        <meta property="og:title" content="Calculate Drinks for Your Event: Bartender Approved Tool" />
-        <meta property="og:description" content="Estimate how much alcohol you’ll need with our bartender-backed event drink calculator. Quick, easy, and tailored to your guest list." />
-        <meta property="og:url" content="https://www.clinkingbubbles.com/alcohol-calculator" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://www.clinkingbubbles.com/assets/mainlogo-v1-1200.png" />
-        <meta property="og:site_name" content="Clinking Bubbles" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image:alt" content="Estimate drinks easily with Clinking Bubbles' calculator." />
-      </Helmet>
-      <Navbar />
 
       {/* Inline CSS for slider thumbs styling */}
       <style>{`
@@ -244,10 +213,10 @@ const AlcoholCalculator = () => {
           loading="eager"
           decoding="sync"
         />
-        <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div className="absolute inset-0 bg-black/40"></div>
 
         <div className="absolute inset-0 flex flex-col items-center text-center px-4 pt-28 sm:pt-48">
-          <div data-aos="fade-up">
+          <div>
             <h1 className="clinking-font drop-shadow-[0_0_2px_black] text-4xl sm:text-6xl font-bold text-white text-center">
               ALCOHOL CALCULATOR
             </h1>
@@ -256,11 +225,9 @@ const AlcoholCalculator = () => {
           <div className="mt-6 sm:mt-10"></div>
 
           <div
-            className="backdrop-blur-sm bg-white/5 rounded-xl p-4 sm:p-6 max-w-3xl"
-            data-aos="fade-up"
-            data-aos-delay="100"
+            className="backdrop-blur-xs bg-white/5 rounded-xl p-4 sm:p-6 max-w-3xl"
           >
-            <p className="bubbles-font drop-shadow-[0_0_2px_black] text-md sm:text-2xl text-white drop-shadow-sm">
+            <p className="bubbles-font drop-shadow-[0_0_2px_black] text-md sm:text-2xl text-white drop-shadow-xs">
               Use our alcohol calculator to estimate the required quantities and costs for beer, wine, and liquor for your event.
             </p>
           </div>
@@ -277,7 +244,7 @@ const AlcoholCalculator = () => {
               type="text"
               name="name"
               placeholder="e.g. John Doe"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               value={formData.name}
               onChange={handleChange}
               required
@@ -291,7 +258,7 @@ const AlcoholCalculator = () => {
               type="email"
               name="email"
               placeholder="e.g. john@example.com"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               value={formData.email}
               onChange={handleChange}
               required
@@ -305,7 +272,7 @@ const AlcoholCalculator = () => {
               type="number"
               name="hours_of_event"
               placeholder="e.g. 5"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               value={formData.hours_of_event}
               onChange={handleChange}
               required
@@ -321,7 +288,7 @@ const AlcoholCalculator = () => {
               type="number"
               name="total_guests"
               placeholder="e.g. 100"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               value={formData.total_guests}
               onChange={handleChange}
               required
@@ -337,7 +304,7 @@ const AlcoholCalculator = () => {
               type="number"
               name="drinks_per_hour"
               placeholder="1 or 2"
-              className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+              className="bubbles-font text-lg w-full p-3 rounded-sm border border-gray-400"
               value={formData.drinks_per_hour}
               onChange={handleChange}
               required
@@ -351,7 +318,7 @@ const AlcoholCalculator = () => {
             </label>
             <input
               type="range"
-              className="gold-thumb w-full appearance-none focus:outline-none"
+              className="gold-thumb w-full appearance-none focus:outline-hidden"
               style={getSliderStyle(formData.beer_percentage)}
               min="0"
               max="100"
@@ -369,7 +336,7 @@ const AlcoholCalculator = () => {
             </label>
             <input
               type="range"
-              className="gold-thumb w-full appearance-none focus:outline-none"
+              className="gold-thumb w-full appearance-none focus:outline-hidden"
               style={getSliderStyle(formData.wine_percentage)}
               min="0"
               max="100"
@@ -387,7 +354,7 @@ const AlcoholCalculator = () => {
             </label>
             <input
               type="range"
-              className="gold-thumb w-full appearance-none focus:outline-none"
+              className="gold-thumb w-full appearance-none focus:outline-hidden"
               style={getSliderStyle(formData.cocktail_percentage)}
               min="0"
               max="100"
@@ -416,7 +383,7 @@ const AlcoholCalculator = () => {
 
           <button
             type="submit"
-            className="bubbles-font text-lg w-full bg-[#493423] text-white p-3 rounded font-semibold hover:bg-[#3A2514] transition-colors duration-300"
+            className="bubbles-font text-lg w-full bg-[#493423] text-white p-3 rounded-sm font-semibold hover:bg-[#3A2514] transition-colors duration-300"
             disabled={loading}
           >
             {loading ? "Calculating..." : "Calculate"}
@@ -429,7 +396,7 @@ const AlcoholCalculator = () => {
       {/* Email Consent Overlay */}
       {showEmailConsentOverlay && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50"
+          className="fixed inset-0 bg-black/50 flex justify-center items-center z-50"
           onClick={() => setShowEmailConsentOverlay(false)}
         >
           <div
@@ -450,7 +417,7 @@ const AlcoholCalculator = () => {
             </p>
             <button
               onClick={() => setShowEmailConsentOverlay(false)}
-              className="bubbles-font text-lg bg-black text-white px-4 py-2 rounded"
+              className="bubbles-font text-lg bg-black text-white px-4 py-2 rounded-sm"
             >
               Got it!
             </button>
@@ -463,7 +430,6 @@ const AlcoholCalculator = () => {
         <section
           id="resultsSection"
           className="px-4 mt-1 max-w-lg mx-auto mb-10"
-          data-aos="fade-up"
         >
           <div className="border-4 border-yellow-500 p-6 rounded-lg space-y-6">
             <div>
@@ -517,17 +483,16 @@ const AlcoholCalculator = () => {
 
           <div
             className="mt-6 flex flex-col md:flex-row md:space-x-4 space-y-4 md:space-y-0"
-            data-aos="zoom-in"
           >
             <button
-              onClick={() => navigate("/booking-process")}
-              className="bubbles-font text-lg bg-[#493423] text-white px-6 py-3 rounded font-semibold hover:bg-gray-800 transition"
+              onClick={() => (window.location.href = "/booking-process")}
+              className="bubbles-font text-lg bg-[#493423] text-white px-6 py-3 rounded-sm font-semibold hover:bg-gray-800 transition"
             >
               Learn More About The Booking Process
             </button>
             <button
-              onClick={() => navigate("/contact")}
-              className="bubbles-font text-lg bg-yellow-500 text-black px-6 py-3 rounded font-semibold hover:bg-yellow-600 transition"
+              onClick={() => (window.location.href = "/contact")}
+              className="bubbles-font text-lg bg-yellow-500 text-black px-6 py-3 rounded-sm font-semibold hover:bg-yellow-600 transition"
             >
               Request A Quote
             </button>
@@ -535,7 +500,6 @@ const AlcoholCalculator = () => {
         </section>
       )}
 
-      <Footer />
     </div>
   );
 };

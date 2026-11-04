@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Meet Clinking Bubbles: NJ's Private Bartending Specialists"
+  description="Discover the story behind Clinking Bubbles — a passionate duo bringing joy, professionalism, and cocktails to events across NJ & NY."
+  keywords="about clinking bubbles, private bartenders NJ, private bartenders NY, bartending story, bartender duo, NJ events, NY events"
+  path="/about"
+  ogImageAlt="Discover the story behind Clinking Bubbles."
+>
+  <link rel="preload" as="image" href="/images/aboutpage-v3.webp" type="image/webp" slot="head" />
+  <link rel="preload" as="image" href="/images/whiteTransparentLogo-v1.webp" type="image/webp" slot="head" />
+
+      <div class="bg-white min-h-screen flex flex-col relative">
+  {/* Hero Section */}
+        <section class="relative w-full h-[60vh] sm:h-[700px] bg-black overflow-hidden">
+          <img
+            src="/images/aboutpage-v3.webp"
+            alt="Clinking Bubbles Founders"
+            width="1080"
+            height="1400"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+            loading="eager"
+            decoding="sync"
+          />
+          <div class="absolute inset-0 bg-black/30"></div>
+
+          {/* Logo */}
+          <div class="absolute top-[80px] left-4 sm:top-[100px] sm:left-12">
+            <img
+              src="/images/whiteTransparentLogo-v1.webp"
+              alt="Clinking Bubbles Logo"
+              width="160"
+              height="160"
+              class="w-[90px] sm:w-[160px] h-auto"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
+
+          {/* Title Overlay */}
+          <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-center px-4">
+            <div class="backdrop-blur-xs bg-white/5 rounded-xl px-4 py-2 inline-block">
+              <h1 class="clinking-font drop-shadow-[0_0_2px_black] text-3xl sm:text-5xl text-white font-bold drop-shadow-lg whitespace-nowrap">
+                About Clinking Bubbles
+              </h1>
+            </div>
+          </div>
+        </section>
+
+        {/* About Text */}
+        <section class="pt-8 pb-4 px-6 sm:px-10 text-center">
+          <div class="max-w-4xl mx-auto space-y-8">
+            <p class="bubbles-font text-lg sm:text-xl text-black">
+              Clinking Bubbles was born from a simple idea: that great drinks and great energy
+              can turn a gathering into something unforgettable.
+            </p>
+            <p class="bubbles-font text-lg sm:text-xl text-black">
+              Mel has spent over seven years in the hospitality industry, crafting cocktails and
+              connections behind the bar. After a few private bartending gigs, she realized how
+              special it felt to create something more personal—something beyond a standard bar
+              experience. Around the same time, she and Francisco started dreaming big together.
+              With his background in business, and her passion for hospitality, the idea
+              clicked: why not build a mobile bartending service that brings warmth, intention, and
+              a little sparkle to private events?
+            </p>
+            <p class="bubbles-font text-lg sm:text-xl text-black">
+              We’re both proud Costa Ricans, and we carry that <em>pura vida</em> spirit into
+              everything we do—joyful, welcoming, and always with heart. Our goal is to bring a warm,
+              friendly, and detail-oriented touch to your special occasions. Whether it's a wedding,
+              birthday, or backyard celebration, we aim to elevate your experience with thoughtfully
+              curated drinks and a vibe that feels just right.
+            </p>
+            <p class="bubbles-font text-lg sm:text-xl text-black">
+              At Clinking Bubbles, we don’t just pour drinks. We pour care, creativity, and personality
+              into every cocktail—so you and your guests can focus on what really matters:{" "}
+              <strong>making memories</strong>.
+            </p>
+          </div>
+        </section>
+
+        {/* Buttons */}
+        <section class="py-8 px-4 text-center">
+          <div class="max-w-4xl mx-auto flex flex-col md:flex-row justify-center items-center gap-4">
+            <a href="/services">
+              <button class="bubbles-font text-lg bg-[#EBE6D6] text-black font-semibold px-6 py-3 rounded-full hover:bg-yellow-500 transition">
+                See Our Services
+              </button>
+            </a>
+            <a href="/booking-process">
+              <button class="bubbles-font text-lg bg-[#493423] text-white font-semibold px-6 py-3 rounded-full hover:bg-gray-800 transition">
+                Learn More About The Booking Process
+              </button>
+            </a>
+            <a href="/contact">
+              <button class="bubbles-font text-lg bg-yellow-500 text-black font-semibold px-6 py-3 rounded-full hover:bg-yellow-600 transition">
+                Get a Quote
+              </button>
+            </a>
+          </div>
+        </section>
+  </div>
+</Layout>
