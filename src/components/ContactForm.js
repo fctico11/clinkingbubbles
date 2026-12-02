@@ -51,7 +51,12 @@ const AddressAutocomplete = ({ onSelect, initialValue }) => {
         placeholder="Start typing address..."
         className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        required
+        onChange={(e) => {
+          setValue(e.target.value);
+          // Keep the form in sync with typed text, not only picked suggestions
+          onSelect(e.target.value);
+        }}
       />
       {status === "OK" &&
         data.map((suggestion) => (
@@ -143,7 +148,7 @@ const ContactForm = () => {
 
   // Handler to update eventAddress when an address is selected.
   const handleAddressSelect = (address) => {
-    setFormData({ ...formData, eventAddress: address });
+    setFormData((prev) => ({ ...prev, eventAddress: address }));
   };
 
   const closeSuccessOverlay = () => {
@@ -177,6 +182,12 @@ const ContactForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+
+    if (!formData.eventAddress.trim()) {
+      setFeedback("❌ Please enter the address of your event.");
+      setLoading(false);
+      return;
+    }
 
     if (!formData.eventDate) {
       setFeedback("❌ Please select a valid date for your event.");
@@ -308,9 +319,12 @@ const ContactForm = () => {
             ) : (
               <input
                 type="text"
-                className="bubbles-font text-lg w-full p-3 rounded border border-gray-400 bg-gray-100"
-                placeholder="Loading address search..."
-                disabled
+                name="eventAddress"
+                className="bubbles-font text-lg w-full p-3 rounded border border-gray-400"
+                placeholder="Start typing address..."
+                value={formData.eventAddress}
+                onChange={handleChange}
+                required
               />
             )}
           </div>
